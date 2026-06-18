@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Largest Number & Factorial Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            width: 60px;
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Largest Number & Factorial Finder</h2>
+
+    <input type="number" id="num1" placeholder="Num 1">
+    <input type="number" id="num2" placeholder="Num 2">
+    <input type="number" id="num3" placeholder="Num 3">
+    <input type="number" id="num4" placeholder="Num 4">
+    <input type="number" id="num5" placeholder="Num 5">
+
+    <br><br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+
+    <script>
+        function factorial(n) {
+            let fact = 1;
+
+            for (let i = 1; i <= n; i++) {
+                fact *= i;
+            }
+            return fact;
+        }
+        function calculate() {
+            let numbers = [
+                Number(document.getElementById("num1").value),
+                Number(document.getElementById("num2").value),
+                Number(document.getElementById("num3").value),
+                Number(document.getElementById("num4").value),
+                Number(document.getElementById("num5").value)
+            ];
+
+            let largest = numbers[0];
+            let output = "<h3>Factorials:</h3>";
+
+            for (let i = 0; i < numbers.length; i++) {
+                output += `${numbers[i]}! = ${factorial(numbers[i])}<br>`;
+
+                if (numbers[i] > largest) {
+                    largest = numbers[i];
+                }
+            }
+
+            output += `<br><strong>Largest Number: ${largest}</strong>`;
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>
+       
+
+
+        
